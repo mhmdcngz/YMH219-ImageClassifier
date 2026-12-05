@@ -156,6 +156,7 @@
             listViewBatch.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             listViewBatch.Columns.AddRange(new ColumnHeader[] { colBatchFile, colBatchPrediction, colBatchConfidence });
             listViewBatch.FullRowSelect = true;
+            listViewBatch.HideSelection = false;
             listViewBatch.HeaderStyle = ColumnHeaderStyle.Nonclickable;
             listViewBatch.Location = new Point(548, 330);
             listViewBatch.MultiSelect = false;
@@ -169,18 +170,18 @@
             // colBatchFile
             //
             colBatchFile.Text = "Dosya";
-            colBatchFile.Width = 130;
+            colBatchFile.Width = 125;
             //
             // colBatchPrediction
             //
             colBatchPrediction.Text = "Tahmin";
-            colBatchPrediction.Width = 85;
+            colBatchPrediction.Width = 80;
             //
             // colBatchConfidence
             //
             colBatchConfidence.Text = "Güven";
             colBatchConfidence.TextAlign = HorizontalAlignment.Right;
-            colBatchConfidence.Width = 65;
+            colBatchConfidence.Width = 70;
             //
             // btnSaveCsv
             //

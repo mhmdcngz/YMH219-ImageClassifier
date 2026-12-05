@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="FlowerTrainer/FlowerTrainer.csproj" />
   <Project Path="YMH219-ImageClassifier.csproj" />
+  <Project Path="FlowerTrainer/FlowerTrainer.csproj" />
 </Solution>

@@ -160,14 +160,24 @@ namespace YMH219_ImageClassifier
                 pictureBox.Image = new Bitmap(image);
                 return true;
             }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+            catch (ArgumentException)
             {
-                pictureBox.Image?.Dispose();
-                pictureBox.Image = null;
-                lblStatus.Text = "Görüntü açılamadı.";
-                MessageBox.Show($"Seçilen dosya bir resim olarak açılamadı.\n\n{ex.Message}", "Geçersiz dosya", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ShowImageError("Seçilen dosya bir resim olarak açılamadı. Dosya bozuk ya da resim değil.");
                 return false;
             }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                ShowImageError($"Dosya okunamadı.\n\n{ex.Message}");
+                return false;
+            }
+        }
+
+        private void ShowImageError(string message)
+        {
+            pictureBox.Image?.Dispose();
+            pictureBox.Image = null;
+            lblStatus.Text = "Görüntü açılamadı.";
+            MessageBox.Show(message, "Geçersiz dosya", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         private void ShowResult(ClassificationResult result)
