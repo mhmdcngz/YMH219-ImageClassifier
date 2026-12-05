@@ -5,8 +5,6 @@ namespace YMH219_ImageClassifier
 {
     public sealed class MlNetImageClassifier : IImageClassifier
     {
-        private static readonly string[] SupportedExtensions = [".jpg", ".jpeg", ".png", ".bmp"];
-
         private readonly MLContext mlContext = new MLContext();
         private readonly PredictionEngine<ModelInput, ModelOutput> predictionEngine;
 
@@ -40,10 +38,9 @@ namespace YMH219_ImageClassifier
                 throw new FileNotFoundException("Görüntü dosyası bulunamadı.", imagePath);
             }
 
-            string extension = Path.GetExtension(imagePath).ToLowerInvariant();
-            if (!SupportedExtensions.Contains(extension))
+            if (!ImageFiles.IsSupported(imagePath))
             {
-                throw new InvalidImageException($"Desteklenmeyen dosya türü: {extension}");
+                throw new InvalidImageException($"Desteklenmeyen dosya türü: {Path.GetExtension(imagePath)}");
             }
 
             EnsureReadableImage(imagePath);
